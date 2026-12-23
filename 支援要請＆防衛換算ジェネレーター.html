@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Request Generator | 支援要請＆防衛換算</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#111214',
+              900: '#1a1b1e',
+              850: '#202225',
+              800: '#2b2d31',
+              700: '#36393f',
+              600: '#4a4d55',
+            },
+            gold: {
+              300: '#f3d47d',
+              400: '#e5b94c',
+              500: '#c99a2e',
+              600: '#a67b1f',
+              900: '#3b2c0d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1b1e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4a4d55;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c99a2e;
+    }
+    /* Remove default number input spinners for cleaner mobile UI */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-charcoal-950 text-gray-100 min-h-screen antialiased selection:bg-gold-500/30 selection:text-gold-300">
+  <!-- Main Container -->
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-charcoal-900 border border-gold-600/30 rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gold-900/60 border border-gold-500/40 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Shield Icon SVG -->
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v8M9 11h6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-gold-300 leading-tight">
+              Support Request Generator
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-400">
+              支援要請フォーマット作成 &amp; 槍・衛兵 防衛換算
+            </p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-charcoal-800 border border-gold-500/30 text-gold-300">
+          Server Time
+        </span>
+      </div>
+    </header>
+
+    <!-- Section 1: Target & Attack Info -->
+    <section class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <div class="flex items-center gap-2 border-b border-charcoal-800 pb-2.5">
+        <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h2 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+          Attack Info <span class="text-gray-400 font-normal normal-case">/ 攻撃情報</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Arrival Time -->
+        <div class="sm:col-span-2">
+          <label for="arrivalTime" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Arrival Time (Server Time) <span class="text-gray-500">/ 到着時間</span>
+          </label>
+          <input
+            type="text"
+            id="arrivalTime"
+            placeholder="e.g. 09:00:00 or 08:48:28 / 09:00:00"
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Target Village Name -->
+        <div>
+          <label for="villageName" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Target Village Name <span class="text-gray-500">/ 対象村名</span>
+          </label>
+          <input
+            type="text"
+            id="villageName"
+            placeholder="e.g. 001 WARM-UP"
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Coordinates -->
+        <div>
+          <label for="coords" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Coordinates <span class="text-gray-500">/ 座標</span>
+          </label>
+          <input
+            type="text"
+            id="coords"
+            placeholder="e.g. 277:299"
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Wall Level -->
+        <div>
+          <label for="wallLevel" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Wall Level <span class="text-gray-500">/ 壁レベル</span>
+          </label>
+          <input
+            type="number"
+            id="wallLevel"
+            min="0"
+            max="30"
+            inputmode="numeric"
+            placeholder="e.g. 21"
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+
+        <!-- Optional Note / Attack Type -->
+        <div>
+          <label for="noteInput" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Note / Attack Type <span class="text-gray-500">/ 備考（任意）</span>
+          </label>
+          <input
+            type="text"
+            id="noteInput"
+            placeholder="e.g. Confirmed Lord"
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real-Time Defense Calculation Banner -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- Infantry Defense / Guard Equivalent -->
+      <div class="bg-gradient-to-br from-charcoal-900 to-charcoal-850 border border-gold-500/40 rounded-2xl p-4 shadow-lg flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">
+            Infantry Def / 対歩兵防御
+          </p>
+          <p class="text-2xl sm:text-3xl font-bold text-white mt-0.5 tabular-nums">
+            <span id="guardEqValue">0</span>
+            <span class="text-sm font-medium text-gold-300 ml-1">Guard eq</span>
+          </p>
+          <p class="text-xs text-gray-400 mt-1 tabular-nums">
+            Total Inf Def: <span id="totalInfValue" class="text-gray-200 font-medium">0</span> <span class="text-gray-500">(÷55)</span>
+          </p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-gold-500/20 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cavalry Defense / Spear Equivalent -->
+      <div class="bg-gradient-to-br from-charcoal-900 to-charcoal-850 border border-sky-500/40 rounded-2xl p-4 shadow-lg flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">
+            Cavalry Def / 対騎兵防御
+          </p>
+          <p class="text-2xl sm:text-3xl font-bold text-white mt-0.5 tabular-nums">
+            <span id="spearEqValue">0</span>
+            <span class="text-sm font-medium text-sky-300 ml-1">Spear eq</span>
+          </p>
+          <p class="text-xs text-gray-400 mt-1 tabular-nums">
+            Total Cav Def: <span id="totalCavValue" class="text-gray-200 font-medium">0</span> <span class="text-gray-500">(÷50)</span>
+          </p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-charcoal-800 border border-sky-500/20 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Stationed Troops Input Grid -->
+    <section class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <div class="flex items-center justify-between border-b border-charcoal-800 pb-2.5">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <h2 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+            Stationed Troops <span class="text-gray-400 font-normal normal-case">/ 駐留兵数</span>
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="resetTroopsBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal-800 hover:bg-red-900/40 text-gray-300 hover:text-red-300 border border-charcoal-700 hover:border-red-500/40 transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Reset Troops
+        </button>
+      </div>
+
+      <!-- Dynamically populated troop inputs -->
+      <div id="troopsGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Section 4: Discord Message Preview & Actions -->
+    <section class="bg-charcoal-900 border border-gold-600/30 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal-800 pb-2.5">
+        <div class="flex items-center gap-2">
+          <!-- Discord-like Chat Icon -->
+          <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <h2 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+            Message Preview <span class="text-gray-400 font-normal normal-case">/ 出力プレビュー</span>
+          </h2>
+        </div>
+
+        <!-- Toggle Raw Troop Counts -->
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-gray-300">
+          <input
+            type="checkbox"
+            id="includeRawToggle"
+            checked
+            class="w-4 h-4 rounded accent-gold-500 bg-charcoal-950 border-charcoal-700 cursor-pointer"
+          />
+          <span>Include Raw / 実兵数も表示</span>
+        </label>
+      </div>
+
+      <!-- Preview Box styled like Discord dark message card -->
+      <div class="bg-charcoal-850 border border-charcoal-700 rounded-xl p-4 relative">
+        <pre id="messagePreview" class="text-sm text-gray-100 whitespace-pre-wrap break-words font-sans leading-relaxed"></pre>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          id="copyBtn"
+          class="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-charcoal-950 shadow-lg shadow-gold-900/30 flex items-center justify-center gap-2 transition active:scale-[0.98]"
+        >
+          <svg id="copyIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copyBtnText">Copy to Clipboard / コピー</span>
+        </button>
+
+        <button
+          type="button"
+          id="sendWebhookBtn"
+          class="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-500 disabled:bg-charcoal-700 disabled:text-gray-400 text-white shadow-lg shadow-indigo-900/30 flex items-center justify-center gap-2 transition active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span>Send to Discord / 直接送信</span>
+        </button>
+      </div>
+
+      <!-- Status Toast / Inline Feedback -->
+      <div id="statusMessage" class="hidden text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border transition"></div>
+    </section>
+
+    <!-- Section 5: Collapsible Discord Webhook Settings -->
+    <section class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl overflow-hidden shadow-lg">
+      <button
+        type="button"
+        id="webhookAccordionBtn"
+        class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-charcoal-850 transition"
+        aria-expanded="false"
+      >
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="text-sm font-medium text-gray-200">
+            Discord Webhook Settings <span class="text-gray-500 text-xs">/ 連携設定</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="webhookSavedBadge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">
+            Saved
+          </span>
+          <svg id="webhookChevron" class="w-4 h-4 text-gray-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </button>
+
+      <div id="webhookPanel" class="hidden px-4 sm:px-5 pb-5 pt-1 border-t border-charcoal-800 space-y-3">
+        <p class="text-xs text-gray-400 leading-relaxed">
+          チャンネル設定 → 連携サービス → ウェブフック からURLをコピーして貼り付けると、ブラウザ内に保存され直接送信できるようになります。
+        </p>
+        <div>
+          <label for="webhookUrl" class="block text-xs font-medium text-gray-300 mb-1.5">
+            Webhook URL
+          </label>
+          <input
+            type="url"
+            id="webhookUrl"
+            placeholder="https://discord.com/api/webhooks/..."
+            class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition"
+          />
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="clearWebhookBtn"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal-800 hover:bg-charcoal-700 text-gray-300 border border-charcoal-700 transition"
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            id="saveWebhookBtn"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold-600 hover:bg-gold-500 text-charcoal-950 transition"
+          >
+            Save URL / 保存
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-gray-500 pb-4">
+      Guard eq = Total Infantry Def ÷ 55 &nbsp;|&nbsp; Spear eq = Total Cavalry Def ÷ 50
+    </footer>
+  </div>
+
+  <script>
+    // Unit definitions with Infantry Defense (inf) and Cavalry Defense (cav)
+    const UNITS = [
+      { key: 'spear',  labelEn: 'Spear',    labelJa: '槍兵',   short: 'sp',   inf: 18,  cav: 50  },
+      { key: 'guard',  labelEn: 'Guard',    labelJa: '衛兵',   short: 'gd',   inf: 55,  cav: 20  },
+      { key: 'pala',   labelEn: 'Paladin',  labelJa: '聖騎士', short: 'pala', inf: 160, cav: 110 },
+      { key: 'knight', labelEn: 'Knight',   labelJa: '騎士',   short: 'kn',   inf: 31,  cav: 41  },
+      { key: 'lancer', labelEn: 'Lancer',   labelJa: '槍騎兵', short: 'ln',   inf: 60,  cav: 40  },
+      { key: 'raider', labelEn: 'Raider',   labelJa: '略奪兵', short: 'rd',   inf: 12,  cav: 8   },
+      { key: 'scout',  labelEn: 'Scout',    labelJa: '斥候',   short: 'sc',   inf: 3,   cav: 2   },
+      { key: 'ram',    labelEn: 'Ram',      labelJa: '破城槌', short: 'ram',  inf: 22,  cav: 45  },
+      { key: 'cat',    labelEn: 'Catapult', labelJa: '投石機', short: 'cat',  inf: 95,  cav: 55  },
+      { key: 'lord',   labelEn: 'Lord',     labelJa: '領主',   short: 'lord', inf: 90,  cav: 60  }
+    ];
+
+    const WEBHOOK_STORAGE_KEY = 'ally_support_discord_webhook_url';
+
+    // DOM Elements
+    const arrivalTimeEl = document.getElementById('arrivalTime');
+    const villageNameEl = document.getElementById('villageName');
+    const coordsEl = document.getElementById('coords');
+    const wallLevelEl = document.getElementById('wallLevel');
+    const noteInputEl = document.getElementById('noteInput');
+    const troopsGridEl = document.getElementById('troopsGrid');
+    const includeRawToggleEl = document.getElementById('includeRawToggle');
+
+    const totalInfValueEl = document.getElementById('totalInfValue');
+    const totalCavValueEl = document.getElementById('totalCavValue');
+    const guardEqValueEl = document.getElementById('guardEqValue');
+    const spearEqValueEl = document.getElementById('spearEqValue');
+    const messagePreviewEl = document.getElementById('messagePreview');
+
+    const resetTroopsBtn = document.getElementById('resetTroopsBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const sendWebhookBtn = document.getElementById('sendWebhookBtn');
+    const statusMessageEl = document.getElementById('statusMessage');
+
+    const webhookAccordionBtn = document.getElementById('webhookAccordionBtn');
+    const webhookPanel = document.getElementById('webhookPanel');
+    const webhookChevron = document.getElementById('webhookChevron');
+    const webhookUrlEl = document.getElementById('webhookUrl');
+    const saveWebhookBtn = document.getElementById('saveWebhookBtn');
+    const clearWebhookBtn = document.getElementById('clearWebhookBtn');
+    const webhookSavedBadge = document.getElementById('webhookSavedBadge');
+
+    // Keep references to troop input elements
+    const troopInputs = {};
+
+    // Build troop input cards dynamically
+    function buildTroopsGrid() {
+      troopsGridEl.innerHTML = '';
+      UNITS.forEach((unit) => {
+        const card = document.createElement('div');
+        card.className = 'bg-charcoal-950 border border-charcoal-700/80 focus-within:border-gold-500 rounded-xl p-2.5 sm:p-3 transition';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-baseline justify-between gap-1 mb-1.5';
+        header.innerHTML = `
+          <label for="unit-${unit.key}" class="text-xs font-semibold text-gray-200 truncate">
+            ${unit.labelEn} <span class="text-gray-500 font-normal">/ ${unit.labelJa}</span>
+          </label>
+        `;
+
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.id = `unit-${unit.key}`;
+        input.min = '0';
+        input.inputMode = 'numeric';
+        input.value = '0';
+        input.className = 'w-full bg-charcoal-900 border border-charcoal-700 focus:border-gold-400 rounded-lg px-2.5 py-2 text-base font-semibold text-white tabular-nums outline-none transition';
+
+        // Select all on focus so users can type over "0" immediately on mobile
+        input.addEventListener('focus', () => input.select());
+        input.addEventListener('input', () => {
+          if (input.value === '') {
+            updateAll();
+            return;
+          }
+          const num = parseInt(input.value, 10);
+          if (isNaN(num) || num < 0) input.value = '0';
+          updateAll();
+        });
+        input.addEventListener('blur', () => {
+          if (input.value === '' || parseInt(input.value, 10) < 0) {
+            input.value = '0';
+            updateAll();
+          }
+        });
+
+        const stats = document.createElement('div');
+        stats.className = 'mt-1.5 flex items-center justify-between text-[10px] text-gray-500 tabular-nums';
+        stats.innerHTML = `<span>Inf: ${unit.inf}</span><span>Cav: ${unit.cav}</span>`;
+
+        card.appendChild(header);
+        card.appendChild(input);
+        card.appendChild(stats);
+        troopsGridEl.appendChild(card);
+
+        troopInputs[unit.key] = input;
+      });
+    }
+
+    // Format integer with commas
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('en-US');
+    }
+
+    // Calculate defense totals & generate Discord message preview
+    function updateAll() {
+      let totalInf = 0;
+      let totalCav = 0;
+      const rawParts = [];
+
+      UNITS.forEach((unit) => {
+        const val = Math.max(0, parseInt(troopInputs[unit.key].value, 10) || 0);
+        if (val > 0) {
+          totalInf += unit.inf * val;
+          totalCav += unit.cav * val;
+          rawParts.push(`${fmt(val)} ${unit.short}`);
+        }
+      });
+
+      const guardEq = Math.round(totalInf / 55);
+      const spearEq = Math.round(totalCav / 50);
+
+      // Update calculation banners
+      totalInfValueEl.textContent = fmt(totalInf);
+      totalCavValueEl.textContent = fmt(totalCav);
+      guardEqValueEl.textContent = fmt(guardEq);
+      spearEqValueEl.textContent = fmt(spearEq);
+
+      // Read attack fields
+      const arrival = arrivalTimeEl.value.trim() || '[HH:MM:SS]';
+      const village = villageNameEl.value.trim() || '[Village Name]';
+      const coords = coordsEl.value.trim() || '[XXX:YYY]';
+      const wall = wallLevelEl.value.trim() !== '' ? wallLevelEl.value.trim() : '[Level]';
+      const note = noteInputEl.value.trim();
+
+      const lines = [
+        `• Arrival Time: ${arrival} ST`,
+        `• Target Village: ${village} (${coords})`,
+        `• Wall Level: ${wall}`,
+        `• Stationed Troops: ${fmt(spearEq)} Spear eq / ${fmt(guardEq)} Guard eq`
+      ];
+
+      if (includeRawToggleEl.checked && rawParts.length > 0) {
+        lines.push(`  *(Raw: ${rawParts.join(' / ')})*`);
+      }
+
+      if (note) {
+        lines.push(`• Note: ${note}`);
+      }
+
+      messagePreviewEl.textContent = lines.join('\n');
+    }
+
+    // Show status feedback box (replaces alert)
+    let statusTimer = null;
+    function showStatus(text, type = 'success') {
+      statusMessageEl.textContent = text;
+      statusMessageEl.classList.remove(
+        'hidden',
+        'bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200',
+        'bg-red-950/60', 'border-red-500/40', 'text-red-200',
+        'bg-amber-950/60', 'border-amber-500/40', 'text-amber-200'
+      );
+
+      if (type === 'success') {
+        statusMessageEl.classList.add('bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+      } else if (type === 'error') {
+        statusMessageEl.classList.add('bg-red-950/60', 'border-red-500/40', 'text-red-200');
+      } else {
+        statusMessageEl.classList.add('bg-amber-950/60', 'border-amber-500/40', 'text-amber-200');
+      }
+
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        statusMessageEl.classList.add('hidden');
+      }, 4500);
+    }
+
+    // Copy to clipboard using document.execCommand for iframe compatibility
+    copyBtn.addEventListener('click', () => {
+      const text = messagePreviewEl.textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (ok) {
+        copyBtnText.textContent = 'Copied! / コピーしました';
+        showStatus('Formatted message copied to clipboard.', 'success');
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy to Clipboard / コピー';
+        }, 1800);
+      } else {
+        showStatus('Copy failed. Please select and copy the preview text manually.', 'error');
+      }
+    });
+
+    // Reset all troop counts to 0
+    resetTroopsBtn.addEventListener('click', () => {
+      UNITS.forEach((unit) => {
+        troopInputs[unit.key].value = '0';
+      });
+      updateAll();
+      showStatus('Troop counts reset to 0.', 'info');
+    });
+
+    // Collapsible Discord Webhook settings
+    webhookAccordionBtn.addEventListener('click', () => {
+      const isHidden = webhookPanel.classList.contains('hidden');
+      webhookPanel.classList.toggle('hidden');
+      webhookAccordionBtn.setAttribute('aria-expanded', String(isHidden));
+      webhookChevron.classList.toggle('rotate-180', isHidden);
+    });
+
+    function loadWebhook() {
+      try {
+        const saved = localStorage.getItem(WEBHOOK_STORAGE_KEY) || '';
+        webhookUrlEl.value = saved;
+        webhookSavedBadge.classList.toggle('hidden', !saved);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    saveWebhookBtn.addEventListener('click', () => {
+      const url = webhookUrlEl.value.trim();
+      try {
+        if (url) {
+          localStorage.setItem(WEBHOOK_STORAGE_KEY, url);
+          webhookSavedBadge.classList.remove('hidden');
+          showStatus('Discord Webhook URL saved locally.', 'success');
+        } else {
+          localStorage.removeItem(WEBHOOK_STORAGE_KEY);
+          webhookSavedBadge.classList.add('hidden');
+          showStatus('Webhook URL cleared.', 'info');
+        }
+      } catch (e) {
+        showStatus('Could not access browser storage.', 'error');
+      }
+    });
+
+    clearWebhookBtn.addEventListener('click', () => {
+      webhookUrlEl.value = '';
+      try {
+        localStorage.removeItem(WEBHOOK_STORAGE_KEY);
+      } catch (e) {}
+      webhookSavedBadge.classList.add('hidden');
+      showStatus('Webhook URL cleared.', 'info');
+    });
+
+    // Send formatted message directly to Discord Webhook
+    sendWebhookBtn.addEventListener('click', async () => {
+      let url = webhookUrlEl.value.trim();
+      if (!url) {
+        try {
+          url = localStorage.getItem(WEBHOOK_STORAGE_KEY) || '';
+        } catch (e) {}
+      }
+
+      if (!url || !url.startsWith('https://')) {
+        webhookPanel.classList.remove('hidden');
+        webhookChevron.classList.add('rotate-180');
+        webhookAccordionBtn.setAttribute('aria-expanded', 'true');
+        webhookUrlEl.focus();
+        showStatus('Please enter a valid Discord Webhook URL in the settings below.', 'error');
+        return;
+      }
+
+      const content = messagePreviewEl.textContent;
+      sendWebhookBtn.disabled = true;
+      const originalText = sendWebhookBtn.querySelector('span').textContent;
+      sendWebhookBtn.querySelector('span').textContent = 'Sending... / 送信中';
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+
+        if (res.ok || res.status === 204) {
+          showStatus('Successfully sent to Discord! / Discordに送信しました', 'success');
+        } else {
+          showStatus(`Discord returned an error (${res.status}). Check your Webhook URL.`, 'error');
+        }
+      } catch (err) {
+        showStatus('Failed to send. Please check your network or Webhook URL.', 'error');
+      } finally {
+        sendWebhookBtn.disabled = false;
+        sendWebhookBtn.querySelector('span').textContent = originalText;
+      }
+    });
+
+    // Bind input listeners for real-time updates
+    [arrivalTimeEl, villageNameEl, coordsEl, wallLevelEl, noteInputEl, includeRawToggleEl].forEach((el) => {
+      el.addEventListener('input', updateAll);
+      el.addEventListener('change', updateAll);
+    });
+
+    // Initialize app
+    buildTroopsGrid();
+    loadWebhook();
+    updateAll();
+  </script>
+</body>
+</html>
