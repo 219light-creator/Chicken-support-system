@@ -696,49 +696,35 @@
     updateAll();
   </script>
   <script>
-  (function () {
-    // 入力欄をラベル文字やplaceholderから自動で探す
-    const inputs = Array.from(document.querySelectorAll('input'));
-    const timeInput = inputs.find(el =>
-      /time|時間/i.test(el.id + ' ' + el.name + ' ' + (el.placeholder || '') + ' ' + (el.previousElementSibling?.textContent || ''))
-    );
-    const coordInput = inputs.find(el =>
-      /coord|座標/i.test(el.id + ' ' + el.name + ' ' + (el.placeholder || '') + ' ' + (el.previousElementSibling?.textContent || ''))
-    );
+  const inputs = [...document.querySelectorAll('input')];
+  const timeInput = inputs.find(el => /time|時間/i.test(el.placeholder + el.id + el.name));
+  const coordInput = inputs.find(el => /coord|座標/i.test(el.placeholder + el.id + el.name));
 
-    // サーバー時間：090000 → 09:00:00（最大9桁でミリ秒にも対応したい場合はsliceを変更）
-    if (timeInput) {
-      timeInput.setAttribute('inputmode', 'numeric');
-      timeInput.setAttribute('maxlength', '8');
-      timeInput.addEventListener('input', function (e) {
-        if (e.inputType === 'deleteContentBackward') return;
-        let v = this.value.replace(/\D/g, '').slice(0, 6);
-        if (v.length >= 5) {
-          this.value = v.slice(0, 2) + ':' + v.slice(2, 4) + ':' + v.slice(4);
-        } else if (v.length >= 3) {
-          this.value = v.slice(0, 2) + ':' + v.slice(2);
-        } else {
-          this.value = v;
-        }
-      });
-    }
+  if (timeInput) {
+    timeInput.type = 'tel';
+    timeInput.addEventListener('input', () => {
+      const d = timeInput.value.replace(/\D/g, '').slice(0, 6);
+      timeInput.value = d.length > 4 ? `${d.slice(0,2)}:${d.slice(2,4)}:${d.slice(4)}`
+        : d.length > 2 ? `${d.slice(0,2)}:${d.slice(2)}` : d;
+    });
+    timeInput.addEventListener('blur', () => {
+      const d = timeInput.value.replace(/\D/g, '');
+      if (d.length === 5) {
+        const x = '0' + d;
+        timeInput.value = `${x.slice(0,2)}:${x.slice(2,4)}:${x.slice(4)}`;
+      }
+    });
+  }
 
-    // 座標：359564 → 359:564
-    if (coordInput) {
-      coordInput.setAttribute('inputmode', 'numeric');
-      coordInput.setAttribute('maxlength', '7');
-      coordInput.addEventListener('input', function (e) {
-        if (e.inputType === 'deleteContentBackward') return;
-        let v = this.value.replace(/\D/g, '').slice(0, 6);
-        if (v.length >= 4) {
-          this.value = v.slice(0, 3) + ':' + v.slice(3);
-        } else {
-          this.value = v;
-        }
-      });
-    }
-  })();
+  if (coordInput) {
+    coordInput.type = 'tel';
+    coordInput.addEventListener('input', () => {
+      const d = coordInput.value.replace(/\D/g, '').slice(0, 6);
+      coordInput.value = d.length > 3 ? `${d.slice(0,3)}:${d.slice(3)}` : d;
+    });
+  }
 </script>
+
   
 </body>
 </html>
